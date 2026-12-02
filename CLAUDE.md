@@ -14,17 +14,18 @@ Es el tercero de tres proyectos hermanos, en la misma carpeta padre:
 |---|---|---|
 | `../house_pricing_A` | Entrenamiento del modelo (notebooks, MLflow) | https://github.com/25007402-mls/house_pricing_A |
 | `../house_pricing_A_api` | API FastAPI de predicción | https://github.com/25007402-mls/house_pricing_A_api |
-| `house_pricing_A_webapp` (esta) | Web app Streamlit | todavía **no** existe |
+| `house_pricing_A_webapp` (esta) | Web app Streamlit | https://github.com/25007402-mls/house_pricing_A_webapp |
 
-- **Repositorio git independiente** (rama `main`, solo local). No crear el repo
-  en GitHub ni hacer push sin que el usuario lo pida.
+- **Repositorio git independiente** con remoto `origin` en GitHub (rama base
+  `main`). No hacer push sin que el usuario lo pida.
 - Es un proyecto de clase: el usuario replica los pasos de su maestro. Antes de
   agregar extras (Dockerfile, tests, entorno nuevo, CI) **preguntar**.
 
 ## Estado actual
 
-Solo existe la **estructura**: cada `.py` tiene únicamente un docstring con su
-propósito; no hay código. `data/` ya tiene los datos.
+- **Dashboard terminado** (rama `feature/dashboard`): menú en `app.py`, filtros,
+  KPIs y gráficas Plotly (ver README). Predicciones y Usuario muestran
+  "en construcción". `services/api.py` sigue vacío.
 
 ```
 house_pricing_A_webapp/
@@ -57,15 +58,19 @@ house_pricing_A_webapp/
   de "en construcción".
 - **Datos**: copia de `train.csv` dentro de `data/` (el repo funciona solo y se
   puede empaquetar en Docker). Leerlo con ruta relativa al proyecto, no absoluta.
-- **Entorno**: `env_house_pricing_a` (Python 3.11, el mismo del API). Ya tiene
-  pandas 3.1.0 y numpy; **falta instalar streamlit y requests**. Al instalarlos,
-  fijar sus versiones en `requirements.txt` (pandas en 3.1.0, como el API).
-- Se ejecuta con: `streamlit run app.py` desde la raíz del repo.
+- **Entorno**: `env_house_pricing_a` (Python 3.11, el mismo del API), con
+  streamlit 1.68.0, pandas 3.1.0, requests 2.34.2 y plotly 7.2.0 (fijadas en
+  `requirements.txt`).
+- **Gráficas con Plotly**. Dashboard: filtros (barrio, precio, OverallQual,
+  YearBuilt), KPIs (viviendas, precio mediano/promedio, precio por pie², rango)
+  y gráficas (histograma de precio, boxplot por calidad, precio vs GrLivArea,
+  precio por década, precio por barrio). Barrios con su nombre completo.
+- Se ejecuta con: `python -m streamlit run app.py` desde la raíz del repo.
+  `streamlit run app.py` falla porque Smart App Control bloquea `streamlit.exe`
+  ("blocked by your organization's Device Guard policy").
 
 ## Pendiente de decidir (preguntar al usuario)
 
-- Qué analítica mostrar en el Dashboard (KPIs, gráficas, filtros).
-- Librería de gráficas: las nativas de Streamlit, Plotly, Altair u otra.
 - Pestaña Predicciones (más adelante): consumirá el API local
   `http://127.0.0.1:8000`, que se levanta en `../house_pricing_A_api` con
   `uvicorn app.main:app --reload`. Endpoints disponibles:
