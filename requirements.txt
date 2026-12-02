@@ -1,0 +1,4 @@
+# Web app (versiones por fijar al instalar)
+streamlit
+pandas
+requests
