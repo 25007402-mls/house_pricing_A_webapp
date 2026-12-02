@@ -25,7 +25,7 @@ Es el tercero de tres proyectos hermanos, en la misma carpeta padre:
 
 - **Dashboard terminado** (en `main`): menú en `app.py`, filtros, KPIs y
   gráficas Plotly (ver README).
-- **Predicciones de una vivienda** (rama `feature/predict-one-row`): formulario
+- **Predicciones de una vivienda** (rama `feature/predicciones`): formulario
   con las 30 variables (`core/features.py`), botón verde "Predecir" →
   `POST /predict_one_row` (`services/api.py`) → modal con precio y timestamp.
 - Menú (`components/menu.py`): `st.sidebar.radio` con CSS (tarjetas grandes,
