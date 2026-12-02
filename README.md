@@ -58,5 +58,8 @@ Desde la raíz del repo, en Anaconda Prompt:
 ```bash
 conda activate env_house_pricing_a
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
+
+Se usa `python -m streamlit` en lugar de `streamlit` porque en Windows con
+Smart App Control el ejecutable `streamlit.exe` puede quedar bloqueado.

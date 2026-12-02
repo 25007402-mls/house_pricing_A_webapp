@@ -14,10 +14,10 @@ Es el tercero de tres proyectos hermanos, en la misma carpeta padre:
 |---|---|---|
 | `../house_pricing_A` | Entrenamiento del modelo (notebooks, MLflow) | https://github.com/25007402-mls/house_pricing_A |
 | `../house_pricing_A_api` | API FastAPI de predicción | https://github.com/25007402-mls/house_pricing_A_api |
-| `house_pricing_A_webapp` (esta) | Web app Streamlit | todavía **no** existe |
+| `house_pricing_A_webapp` (esta) | Web app Streamlit | https://github.com/25007402-mls/house_pricing_A_webapp |
 
-- **Repositorio git independiente** (rama `main`, solo local). No crear el repo
-  en GitHub ni hacer push sin que el usuario lo pida.
+- **Repositorio git independiente** con remoto `origin` en GitHub (rama base
+  `main`). No hacer push sin que el usuario lo pida.
 - Es un proyecto de clase: el usuario replica los pasos de su maestro. Antes de
   agregar extras (Dockerfile, tests, entorno nuevo, CI) **preguntar**.
 
@@ -65,7 +65,9 @@ house_pricing_A_webapp/
   YearBuilt), KPIs (viviendas, precio mediano/promedio, precio por pie², rango)
   y gráficas (histograma de precio, boxplot por calidad, precio vs GrLivArea,
   precio por década, precio por barrio). Barrios con su nombre completo.
-- Se ejecuta con: `streamlit run app.py` desde la raíz del repo.
+- Se ejecuta con: `python -m streamlit run app.py` desde la raíz del repo.
+  `streamlit run app.py` falla porque Smart App Control bloquea `streamlit.exe`
+  ("blocked by your organization's Device Guard policy").
 
 ## Pendiente de decidir (preguntar al usuario)
 
