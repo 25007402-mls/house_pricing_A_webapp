@@ -7,8 +7,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 TRAIN_PATH = DATA_DIR / "train.csv"
 
-# API de predicción (pestaña Predicciones, pendiente)
+# API de predicción (pestaña Predicciones), levantado en ../house_pricing_A_api
 API_URL = "http://127.0.0.1:8000"
+API_TIMEOUT = 10  # segundos
 
 # Textos de la app
 APP_TITLE = "House Pricing A"
@@ -19,7 +20,12 @@ DASHBOARD_SUBTITLE = (
     "Análisis de las 1,460 ventas de viviendas en Ames, Iowa (2006-2010) "
     "usadas para entrenar el modelo de precios."
 )
-EN_CONSTRUCCION = "Esta pestaña está en construcción."
+PREDICCIONES_SUBTITLE = (
+    "Elige las características de la vivienda y presiona «Predecir» para estimar "
+    "su precio de venta con el modelo. Los valores iniciales corresponden a una "
+    "vivienda típica de los datos de entrenamiento."
+)
+EN_CONSTRUCCION ="Esta pestaña está en construcción."
 
 # Nombres completos de los barrios (códigos de Neighborhood, según data_description.txt)
 NEIGHBORHOOD_NAMES = {

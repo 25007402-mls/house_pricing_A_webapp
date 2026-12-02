@@ -23,21 +23,26 @@ Es el tercero de tres proyectos hermanos, en la misma carpeta padre:
 
 ## Estado actual
 
-- **Dashboard terminado** (rama `feature/dashboard`): menú en `app.py`, filtros,
-  KPIs y gráficas Plotly (ver README). Predicciones y Usuario muestran
-  "en construcción". `services/api.py` sigue vacío.
+- **Dashboard terminado** (en `main`): menú en `app.py`, filtros, KPIs y
+  gráficas Plotly (ver README).
+- **Predicciones de una vivienda** (rama `feature/predict-one-row`): formulario
+  con las 30 variables (`core/features.py`), botón verde "Predecir" →
+  `POST /predict_one_row` (`services/api.py`) → modal con precio y timestamp.
+  Falta la predicción de varias viviendas (`/predict_multiple_rows`).
+- Usuario muestra "en construcción".
 
 ```
 house_pricing_A_webapp/
 ├── app.py                  # Entrada: radio en la barra lateral que elige la pestaña activa
 ├── views/
 │   ├── dashboard.py        # Pestaña Dashboard    → SE TRABAJA PRIMERO
-│   ├── predicciones.py     # Pestaña Predicciones → pendiente (solo en el menú)
+│   ├── predicciones.py     # Pestaña Predicciones → una vivienda lista
 │   └── usuario.py          # Pestaña Usuario      → pendiente (solo en el menú)
 ├── services/
 │   ├── data.py             # Carga de data/train.csv (usar @st.cache_data)
-│   └── api.py              # Cliente del API de predicción (pendiente)
+│   └── api.py              # Cliente del API (predict_one_row)
 ├── core/config.py          # Rutas de los datos, URL del API y textos
+├── core/features.py        # Las 30 variables: etiqueta, tipo de input, leyenda
 ├── components/             # Gráficas, KPIs y filtros reutilizables
 ├── data/
 │   ├── train.csv           # Copia de ../house_pricing_A/data/raw/train.csv (1460 filas, 81 columnas)
@@ -71,8 +76,8 @@ house_pricing_A_webapp/
 
 ## Pendiente de decidir (preguntar al usuario)
 
-- Pestaña Predicciones (más adelante): consumirá el API local
-  `http://127.0.0.1:8000`, que se levanta en `../house_pricing_A_api` con
+- Pestaña Predicciones: consume el API local `http://127.0.0.1:8000` (puerto
+  8000 elegido por el usuario; el maestro usa 3000), que se levanta en `../house_pricing_A_api` con
   `uvicorn app.main:app --reload`. Endpoints disponibles:
   - `POST /predict_one_row`: body = un objeto con columnas crudas de test.csv
     (nombres originales, p. ej. `"1stFlrSF"`; todas opcionales; llaves
@@ -80,8 +85,11 @@ house_pricing_A_webapp/
   - `POST /predict_multiple_rows`: body = arreglo de esos objetos (mínimo 1).
     Respuesta `[{"uuid", "prediccion", "timestamp"}]` en el mismo orden.
   - El timestamp va en hora de Guatemala (`-06:00`).
-  - El cliente usará `requests` (ya listado en requirements) desde `services/api.py`;
-    la URL del API va en `core/config.py`.
+  - Cliente con `requests` en `services/api.py`; URL en `core/config.py`.
+  - Decisiones del formulario: sliders para continuas, dropdowns para discretas
+    y categóricas (clasificación del notebook de preprocesamiento); opción
+    "No tiene" → null (el modelo imputa con mediana/moda, igual que al entrenar);
+    valores iniciales = vivienda típica de train.csv.
 - Pestaña Usuario: qué información mostrar y de dónde sale.
 
 ## Datos (para el Dashboard)
