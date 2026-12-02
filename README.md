@@ -15,7 +15,8 @@ Forma parte de tres proyectos:
 | Pestaña | Contenido | Estado |
 |---|---|---|
 | Dashboard | KPIs, filtros y gráficas de los datos de entrenamiento | Listo |
-| Predicciones | Predicción de `SalePrice` de una vivienda usando el API | Listo (una vivienda) |
+| Predecir Precio Una Casa | Predicción de `SalePrice` de una vivienda usando el API | Listo |
+| Predecir Varias Casas | Predicción de varias viviendas (`/predict_multiple_rows`) | Pendiente |
 | Usuario | Información general del usuario | Pendiente |
 
 ## Estructura
@@ -25,7 +26,8 @@ house_pricing_A_webapp/
 ├── app.py                  # Entrada: radio en la barra lateral que elige la pestaña activa
 ├── views/
 │   ├── dashboard.py        # Pestaña Dashboard: KPIs + gráficas sobre los datos filtrados
-│   ├── predicciones.py     # Pestaña Predicciones: formulario de 30 variables + botón Predecir
+│   ├── predicciones.py     # Pestaña Predecir Precio Una Casa: formulario de 30 variables + botón Predecir
+│   ├── predicciones_varias.py # Pestaña Predecir Varias Casas (en construcción)
 │   └── usuario.py          # Pestaña Usuario (en construcción)
 ├── services/
 │   ├── data.py             # Carga de data/train.csv con @st.cache_data y columnas derivadas
@@ -34,6 +36,7 @@ house_pricing_A_webapp/
 │   ├── config.py           # Rutas, URL del API, textos y nombres de los barrios
 │   └── features.py         # Las 30 variables del modelo: etiqueta, tipo de input y leyenda
 ├── components/
+│   ├── menu.py             # Menú lateral: radio con estilo de tarjetas e íconos
 │   ├── filters.py          # Filtros de la barra lateral (barrio, precio, calidad, año)
 │   ├── kpis.py             # Tarjetas de KPIs
 │   ├── charts.py           # Gráficas Plotly
@@ -54,10 +57,11 @@ house_pricing_A_webapp/
 - **Gráficas** (Plotly): distribución del precio, precio según calidad, precio vs área habitable,
   precio mediano por década de construcción y precio mediano por barrio.
 
-## Predicciones
+## Predecir Precio Una Casa
 
 Formulario con las **30 variables que usa el modelo**, agrupadas por secciones
-(ubicación, calidad, construcción, áreas, habitaciones, sótano, garaje y chimeneas):
+(ubicación, calidad, construcción, áreas, habitaciones, sótano, garaje y chimeneas)
+que se ocultan o despliegan con el triángulo de cada sección:
 
 - **Sliders** para las 10 variables continuas (áreas y años).
 - **Dropdowns** para las discretas y categóricas, con su leyenda en español

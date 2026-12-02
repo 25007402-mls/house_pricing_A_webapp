@@ -1,4 +1,4 @@
-"""Pestaña Predicciones: predicciones de SalePrice usando el API house_pricing_A_api.
+"""Pestaña Predecir Precio Una Casa: predicción de SalePrice usando el API house_pricing_A_api.
 
 Por ahora predice una vivienda (POST /predict_one_row) con las 30 variables del
 modelo, que el usuario elige manualmente.
@@ -33,15 +33,15 @@ COLUMNS_PER_ROW = 3
 
 def render() -> None:
     """Dibuja la pestaña Predicciones."""
-    st.title("Predicciones")
+    st.title("Predecir Precio Una Casa")
     st.caption(PREDICCIONES_SUBTITLE)
     st.markdown(GREEN_BUTTON_CSS, unsafe_allow_html=True)
 
     df = load_train()
     house = {}
     for section, names in SECTIONS.items():
-        with st.container(border=True):
-            st.subheader(section)
+        # Expander: cada área se oculta o despliega con el triángulo
+        with st.expander(f"**{section}**", expanded=True):
             cols = st.columns(COLUMNS_PER_ROW)
             for i, name in enumerate(names):
                 with cols[i % COLUMNS_PER_ROW]:

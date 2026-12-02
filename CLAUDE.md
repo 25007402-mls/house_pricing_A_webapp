@@ -29,7 +29,12 @@ Es el tercero de tres proyectos hermanos, en la misma carpeta padre:
   con las 30 variables (`core/features.py`), botón verde "Predecir" →
   `POST /predict_one_row` (`services/api.py`) → modal con precio y timestamp.
   Falta la predicción de varias viviendas (`/predict_multiple_rows`).
-- Usuario muestra "en construcción".
+- Menú (`components/menu.py`): `st.sidebar.radio` con CSS (tarjetas grandes,
+  íconos, opción activa resaltada) y 4 opciones: Dashboard, Predecir Precio Una
+  Casa, Predecir Varias Casas y Usuario. Las secciones del formulario son
+  `st.expander`.
+- Predecir Varias Casas (`views/predicciones_varias.py`) y Usuario muestran
+  "en construcción".
 
 ```
 house_pricing_A_webapp/
@@ -56,8 +61,9 @@ house_pricing_A_webapp/
 ## Decisiones ya tomadas por el usuario
 
 - **Estructura igual a la del maestro** (`views/`, `services/`, `core/`, `components/`).
-- **Menú lateral** con un `st.sidebar.radio` en `app.py`, como el maestro: según
-  la opción elegida, `app.py` llama a la función que dibuja la pestaña en `views/`.
+- **Menú lateral** con un `st.sidebar.radio`, como el maestro (con estilo CSS,
+  sin librerías de menús): según la opción elegida, `app.py` llama a la función
+  que dibuja la pestaña en `views/`.
 - **3 pestañas en el menú desde el inicio**: Dashboard, Predicciones y Usuario.
   Por ahora **solo se desarrolla Dashboard**; las otras dos muestran un aviso
   de "en construcción".

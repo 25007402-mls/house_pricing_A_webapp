@@ -14,7 +14,14 @@ API_TIMEOUT = 10  # segundos
 # Textos de la app
 APP_TITLE = "House Pricing A"
 APP_ICON = "🏠"
-MENU_OPTIONS = ["Dashboard", "Predicciones", "Usuario"]
+APP_SUBTITLE = "Precios de viviendas en Ames, Iowa"
+# Opciones del menú lateral: nombre → ícono
+MENU = {
+    "Dashboard": "📊",
+    "Predecir Precio Una Casa": "🏡",
+    "Predecir Varias Casas": "🏘️",
+    "Usuario": "👤",
+}
 DASHBOARD_TITLE = "Dashboard del mercado de viviendas"
 DASHBOARD_SUBTITLE = (
     "Análisis de las 1,460 ventas de viviendas en Ames, Iowa (2006-2010) "
