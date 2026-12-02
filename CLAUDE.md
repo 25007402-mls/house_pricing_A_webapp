@@ -28,13 +28,17 @@ Es el tercero de tres proyectos hermanos, en la misma carpeta padre:
 - **Predicciones de una vivienda** (rama `feature/predict-one-row`): formulario
   con las 30 variables (`core/features.py`), botón verde "Predecir" →
   `POST /predict_one_row` (`services/api.py`) → modal con precio y timestamp.
-  Falta la predicción de varias viviendas (`/predict_multiple_rows`).
 - Menú (`components/menu.py`): `st.sidebar.radio` con CSS (tarjetas grandes,
   íconos, opción activa resaltada) y 4 opciones: Dashboard, Predecir Precio Una
   Casa, Predecir Varias Casas y Usuario. Las secciones del formulario son
   `st.expander`.
-- Predecir Varias Casas (`views/predicciones_varias.py`) y Usuario muestran
-  "en construcción".
+- **Predecir Varias Casas** (`views/predicciones_varias.py`): `st.data_editor`
+  con las 30 variables (filas en `st.session_state.casas`; la key de la tabla
+  cambia al agregar/quitar filas), botones ➕/➖ (casa típica al final / quitar la
+  última), botón verde "Predecir n casas" → `POST /predict_multiple_rows` →
+  modal con Casa 1, 2, ... (no el uuid), precio y timestamp. En la tabla, el
+  "No tiene" de las categóricas se guarda como el texto "No tiene" y se envía null.
+- Usuario muestra "en construcción".
 
 ```
 house_pricing_A_webapp/

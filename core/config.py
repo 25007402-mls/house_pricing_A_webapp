@@ -32,7 +32,12 @@ PREDICCIONES_SUBTITLE = (
     "su precio de venta con el modelo. Los valores iniciales corresponden a una "
     "vivienda típica de los datos de entrenamiento."
 )
-EN_CONSTRUCCION ="Esta pestaña está en construcción."
+PREDICCIONES_VARIAS_SUBTITLE = (
+    "Cada fila de la tabla es una casa. Haz doble clic en una celda para cambiar "
+    "su valor, usa ➕ y ➖ para agregar o quitar casas y presiona «Predecir» para "
+    "estimar el precio de todas. Las casas nuevas inician como una vivienda típica."
+)
+EN_CONSTRUCCION = "Esta pestaña está en construcción."
 
 # Nombres completos de los barrios (códigos de Neighborhood, según data_description.txt)
 NEIGHBORHOOD_NAMES = {

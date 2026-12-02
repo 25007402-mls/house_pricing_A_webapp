@@ -6,36 +6,20 @@ modelo, que el usuario elige manualmente.
 
 import streamlit as st
 
-from components.prediction import feature_input, show_prediction
+from components.prediction import feature_input, green_button_css, show_prediction
 from core.config import PREDICCIONES_SUBTITLE
 from core.features import SECTIONS
 from services.api import ApiError, predict_one_row
 from services.data import load_train
 
-# Botón "Predecir" en verde (se identifica por su key)
-GREEN_BUTTON_CSS = """
-<style>
-.st-key-predecir button {
-    background-color: #2E9E4F;
-    border-color: #2E9E4F;
-    color: white;
-}
-.st-key-predecir button:hover {
-    background-color: #23803F;
-    border-color: #23803F;
-    color: white;
-}
-</style>
-"""
-
 COLUMNS_PER_ROW = 3
 
 
 def render() -> None:
-    """Dibuja la pestaña Predicciones."""
+    """Dibuja la pestaña Predecir Precio Una Casa."""
     st.title("Predecir Precio Una Casa")
     st.caption(PREDICCIONES_SUBTITLE)
-    st.markdown(GREEN_BUTTON_CSS, unsafe_allow_html=True)
+    green_button_css("predecir")
 
     df = load_train()
     house = {}

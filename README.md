@@ -16,7 +16,7 @@ Forma parte de tres proyectos:
 |---|---|---|
 | Dashboard | KPIs, filtros y gráficas de los datos de entrenamiento | Listo |
 | Predecir Precio Una Casa | Predicción de `SalePrice` de una vivienda usando el API | Listo |
-| Predecir Varias Casas | Predicción de varias viviendas (`/predict_multiple_rows`) | Pendiente |
+| Predecir Varias Casas | Predicción de varias viviendas editadas en una tabla | Listo |
 | Usuario | Información general del usuario | Pendiente |
 
 ## Estructura
@@ -27,11 +27,11 @@ house_pricing_A_webapp/
 ├── views/
 │   ├── dashboard.py        # Pestaña Dashboard: KPIs + gráficas sobre los datos filtrados
 │   ├── predicciones.py     # Pestaña Predecir Precio Una Casa: formulario de 30 variables + botón Predecir
-│   ├── predicciones_varias.py # Pestaña Predecir Varias Casas (en construcción)
+│   ├── predicciones_varias.py # Pestaña Predecir Varias Casas: tabla editable + botones ➕/➖ + Predecir
 │   └── usuario.py          # Pestaña Usuario (en construcción)
 ├── services/
 │   ├── data.py             # Carga de data/train.csv con @st.cache_data y columnas derivadas
-│   └── api.py              # Cliente del API de predicción (POST /predict_one_row)
+│   └── api.py              # Cliente del API (POST /predict_one_row y /predict_multiple_rows)
 ├── core/
 │   ├── config.py           # Rutas, URL del API, textos y nombres de los barrios
 │   └── features.py         # Las 30 variables del modelo: etiqueta, tipo de input y leyenda
@@ -81,6 +81,19 @@ En otra ventana de Anaconda Prompt, desde `../house_pricing_A_api`:
 conda activate env_house_pricing_a
 uvicorn app.main:app --reload
 ```
+
+## Predecir Varias Casas
+
+Tabla editable (`st.data_editor`) con una fila por casa y una columna por cada
+una de las 30 variables (doble clic en una celda para cambiarla):
+
+- Dropdowns con leyenda para las discretas y categóricas; celdas numéricas con
+  mínimo y máximo para las continuas (vacío = "No tiene" en frente a la calle y
+  año del garaje).
+- **➕** agrega una casa típica al final y **➖** quita la última (mínimo una).
+- El botón verde **Predecir n casas** envía todas las filas a
+  `POST /predict_multiple_rows` y muestra en un modal Casa 1, Casa 2, ... (en el
+  orden de la tabla) con su precio estimado y la fecha y hora, separadas por una línea.
 
 ## Ejecución
 
